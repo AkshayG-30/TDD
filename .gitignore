@@ -1,0 +1,48 @@
+# Environment files
+.env
+.env.*
+!.env.example
+backend/.env
+frontend-new/.env*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+venv/
+.venv/
+.pytest_cache/
+
+# Node
+node_modules/
+frontend/dist/
+frontend-new/dist/
+.next/
+frontend-new/.next/
+*.tsbuildinfo
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Docker volumes (local data)
+qdrant_data/
+neo4j_data/
+postgres_data/
+
+# Cache & Archives
+graphify-out/cache/
+*.zip

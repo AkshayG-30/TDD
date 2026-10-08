@@ -1,0 +1,322 @@
+{
+  "timestamp": "2026-10-02T13:57:50.314296+00:00",
+  "metrics": {
+    "total_claims": 20,
+    "time_sensitive_claims": 11,
+    "verified_claims": 20,
+    "drift_detected": 20,
+    "temporal_status_accuracy": 0.15,
+    "temporal_detection_recall": 1.0,
+    "stale_claim_rate": 1.0,
+    "false_freshness_rate": 0.0,
+    "false_staleness_rate": 0.45,
+    "freshness_estimation_error": null,
+    "verification_accuracy": null,
+    "confusion_matrix": {
+      "CURRENTLY_TRUE": {
+        "CURRENTLY_TRUE": 0,
+        "HISTORICALLY_TRUE": 0,
+        "OUTDATED": 8,
+        "SUPERSEDED": 1,
+        "CURRENTLY_FALSE": 0,
+        "CONTRADICTED": 0,
+        "CONFLICTING": 0,
+        "UNKNOWN": 0
+      },
+      "HISTORICALLY_TRUE": {
+        "CURRENTLY_TRUE": 0,
+        "HISTORICALLY_TRUE": 0,
+        "OUTDATED": 0,
+        "SUPERSEDED": 0,
+        "CURRENTLY_FALSE": 0,
+        "CONTRADICTED": 0,
+        "CONFLICTING": 0,
+        "UNKNOWN": 0
+      },
+      "OUTDATED": {
+        "CURRENTLY_TRUE": 0,
+        "HISTORICALLY_TRUE": 0,
+        "OUTDATED": 2,
+        "SUPERSEDED": 2,
+        "CURRENTLY_FALSE": 0,
+        "CONTRADICTED": 0,
+        "CONFLICTING": 0,
+        "UNKNOWN": 0
+      },
+      "SUPERSEDED": {
+        "CURRENTLY_TRUE": 0,
+        "HISTORICALLY_TRUE": 0,
+        "OUTDATED": 5,
+        "SUPERSEDED": 1,
+        "CURRENTLY_FALSE": 0,
+        "CONTRADICTED": 0,
+        "CONFLICTING": 0,
+        "UNKNOWN": 0
+      },
+      "CURRENTLY_FALSE": {
+        "CURRENTLY_TRUE": 0,
+        "HISTORICALLY_TRUE": 0,
+        "OUTDATED": 1,
+        "SUPERSEDED": 0,
+        "CURRENTLY_FALSE": 0,
+        "CONTRADICTED": 0,
+        "CONFLICTING": 0,
+        "UNKNOWN": 0
+      },
+      "CONTRADICTED": {
+        "CURRENTLY_TRUE": 0,
+        "HISTORICALLY_TRUE": 0,
+        "OUTDATED": 0,
+        "SUPERSEDED": 0,
+        "CURRENTLY_FALSE": 0,
+        "CONTRADICTED": 0,
+        "CONFLICTING": 0,
+        "UNKNOWN": 0
+      },
+      "CONFLICTING": {
+        "CURRENTLY_TRUE": 0,
+        "HISTORICALLY_TRUE": 0,
+        "OUTDATED": 0,
+        "SUPERSEDED": 0,
+        "CURRENTLY_FALSE": 0,
+        "CONTRADICTED": 0,
+        "CONFLICTING": 0,
+        "UNKNOWN": 0
+      },
+      "UNKNOWN": {
+        "CURRENTLY_TRUE": 0,
+        "HISTORICALLY_TRUE": 0,
+        "OUTDATED": 0,
+        "SUPERSEDED": 0,
+        "CURRENTLY_FALSE": 0,
+        "CONTRADICTED": 0,
+        "CONFLICTING": 0,
+        "UNKNOWN": 0
+      }
+    },
+    "domain_breakdown": {
+      "software": {
+        "total": 8,
+        "correct": 2,
+        "accuracy": 0.25
+      },
+      "regulations": {
+        "total": 2,
+        "correct": 1,
+        "accuracy": 0.5
+      },
+      "science": {
+        "total": 3,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "cloud_services": {
+        "total": 2,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "products": {
+        "total": 2,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "finance": {
+        "total": 1,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "general_knowledge": {
+        "total": 1,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "medicine": {
+        "total": 1,
+        "correct": 0,
+        "accuracy": 0.0
+      }
+    }
+  },
+  "results": [
+    {
+      "claim_id": "EVAL-SW-001",
+      "predicted_status": "SUPERSEDED",
+      "ground_truth_status": "superseded",
+      "predicted_freshness": 26,
+      "correct": true,
+      "temporal_risk_predicted": "CRITICAL",
+      "drift_severity_predicted": "SIGNIFICANT_DRIFT"
+    },
+    {
+      "claim_id": "EVAL-SW-002",
+      "predicted_status": "OUTDATED",
+      "ground_truth_status": "superseded",
+      "predicted_freshness": 29,
+      "correct": false,
+      "temporal_risk_predicted": "CRITICAL",
+      "drift_severity_predicted": "SIGNIFICANT_DRIFT"
+    },
+    {
+      "claim_id": "EVAL-SW-003",
+      "predicted_status": "OUTDATED",
+      "ground_truth_status": "superseded",
+      "predicted_freshness": 29,
+      "correct": false,
+      "temporal_risk_predicted": "CRITICAL",
+      "drift_severity_predicted": "SIGNIFICANT_DRIFT"
+    },
+    {
+      "claim_id": "EVAL-SW-004",
+      "predicted_status": "OUTDATED",
+      "ground_truth_status": "superseded",
+      "predicted_freshness": 29,
+      "correct": false,
+      "temporal_risk_predicted": "CRITICAL",
+      "drift_severity_predicted": "SIGNIFICANT_DRIFT"
+    },
+    {
+      "claim_id": "EVAL-SW-005",
+      "predicted_status": "OUTDATED",
+      "ground_truth_status": "deprecated",
+      "predicted_freshness": 29,
+      "correct": true,
+      "temporal_risk_predicted": "CRITICAL",
+      "drift_severity_predicted": "SIGNIFICANT_DRIFT"
+    },
+    {
+      "claim_id": "EVAL-REG-001",
+      "predicted_status": "OUTDATED",
+      "ground_truth_status": "unchanged",
+      "predicted_freshness": 29,
+      "correct": false,
+      "temporal_risk_predicted": "CRITICAL",
+      "drift_severity_predicted": "SIGNIFICANT_DRIFT"
+    },
+    {
+      "claim_id": "EVAL-REG-002",
+      "predicted_status": "OUTDATED",
+      "ground_truth_status": "outdated",
+      "predicted_freshness": 29,
+      "correct": true,
+      "temporal_risk_predicted": "CRITICAL",
+      "drift_severity_predicted": "SIGNIFICANT_DRIFT"
+    },
+    {
+      "claim_id": "EVAL-SCI-001",
+      "predicted_status": "OUTDATED",
+      "ground_truth_status": "unchanged",
+      "predicted_freshness": 29,
+      "correct": false,
+      "temporal_risk_predicted": "CRITICAL",
+      "drift_severity_predicted": "SIGNIFICANT_DRIFT"
+    },
+    {
+      "claim_id": "EVAL-SCI-002",
+      "predicted_status": "OUTDATED",
+      "ground_truth_status": "unchanged",
+      "predicted_freshness": 29,
+      "correct": false,
+      "temporal_risk_predicted": "CRITICAL",
+      "drift_severity_predicted": "SIGNIFICANT_DRIFT"
+    },
+    {
+      "claim_id": "EVAL-CLOUD-001",
+      "predicted_status": "SUPERSEDED",
+      "ground_truth_status": "deprecated",
+      "predicted_freshness": 26,
+      "correct": false,
+      "temporal_risk_predicted": "CRITICAL",
+      "drift_severity_predicted": "SIGNIFICANT_DRIFT"
+    },
+    {
+      "claim_id": "EVAL-CLOUD-002",
+      "predicted_status": "OUTDATED",
+      "ground_truth_status": "removed",
+      "predicted_freshness": 29,
+      "correct": false,
+      "temporal_risk_predicted": "CRITICAL",
+      "drift_severity_predicted": "SIGNIFICANT_DRIFT"
+    },
+    {
+      "claim_id": "EVAL-PROD-001",
+      "predicted_status": "OUTDATED",
+      "ground_truth_status": "unchanged",
+      "predicted_freshness": 29,
+      "correct": false,
+      "temporal_risk_predicted": "CRITICAL",
+      "drift_severity_predicted": "SIGNIFICANT_DRIFT"
+    },
+    {
+      "claim_id": "EVAL-PROD-002",
+      "predicted_status": "OUTDATED",
+      "ground_truth_status": "superseded",
+      "predicted_freshness": 29,
+      "correct": false,
+      "temporal_risk_predicted": "CRITICAL",
+      "drift_severity_predicted": "SIGNIFICANT_DRIFT"
+    },
+    {
+      "claim_id": "EVAL-API-001",
+      "predicted_status": "OUTDATED",
+      "ground_truth_status": "unchanged",
+      "predicted_freshness": 29,
+      "correct": false,
+      "temporal_risk_predicted": "CRITICAL",
+      "drift_severity_predicted": "SIGNIFICANT_DRIFT"
+    },
+    {
+      "claim_id": "EVAL-API-002",
+      "predicted_status": "OUTDATED",
+      "ground_truth_status": "superseded",
+      "predicted_freshness": 29,
+      "correct": false,
+      "temporal_risk_predicted": "CRITICAL",
+      "drift_severity_predicted": "SIGNIFICANT_DRIFT"
+    },
+    {
+      "claim_id": "EVAL-FIN-001",
+      "predicted_status": "SUPERSEDED",
+      "ground_truth_status": "outdated",
+      "predicted_freshness": 26,
+      "correct": false,
+      "temporal_risk_predicted": "CRITICAL",
+      "drift_severity_predicted": "SIGNIFICANT_DRIFT"
+    },
+    {
+      "claim_id": "EVAL-STATIC-001",
+      "predicted_status": "OUTDATED",
+      "ground_truth_status": "unchanged",
+      "predicted_freshness": 29,
+      "correct": false,
+      "temporal_risk_predicted": "CRITICAL",
+      "drift_severity_predicted": "SIGNIFICANT_DRIFT"
+    },
+    {
+      "claim_id": "EVAL-STATIC-002",
+      "predicted_status": "OUTDATED",
+      "ground_truth_status": "unchanged",
+      "predicted_freshness": 29,
+      "correct": false,
+      "temporal_risk_predicted": "CRITICAL",
+      "drift_severity_predicted": "SIGNIFICANT_DRIFT"
+    },
+    {
+      "claim_id": "EVAL-MED-001",
+      "predicted_status": "OUTDATED",
+      "ground_truth_status": "unchanged",
+      "predicted_freshness": 29,
+      "correct": false,
+      "temporal_risk_predicted": "CRITICAL",
+      "drift_severity_predicted": "SIGNIFICANT_DRIFT"
+    },
+    {
+      "claim_id": "EVAL-SW-006",
+      "predicted_status": "SUPERSEDED",
+      "ground_truth_status": "unchanged",
+      "predicted_freshness": 26,
+      "correct": false,
+      "temporal_risk_predicted": "CRITICAL",
+      "drift_severity_predicted": "SIGNIFICANT_DRIFT"
+    }
+  ]
+}

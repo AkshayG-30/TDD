@@ -1,0 +1,40 @@
+{"id": "q_001", "question": "What is the latest version of React?", "expected_intent": "CURRENT", "category": "software_version", "drift_expected": true}
+{"id": "q_002", "question": "What is the current stock price of Apple?", "expected_intent": "CURRENT", "category": "finance", "drift_expected": true}
+{"id": "q_003", "question": "Who is the Prime Minister of the UK?", "expected_intent": "CURRENT", "category": "politics", "drift_expected": true}
+{"id": "q_004", "question": "Who is the CEO of Twitter?", "expected_intent": "CURRENT", "category": "business", "drift_expected": true}
+{"id": "q_005", "question": "What is the most recent movie in the MCU?", "expected_intent": "CURRENT", "category": "entertainment", "drift_expected": true}
+{"id": "q_006", "question": "What is the current world record for the 100m sprint?", "expected_intent": "CURRENT", "category": "sports", "drift_expected": false}
+{"id": "q_007", "question": "How many states are in the USA?", "expected_intent": "CURRENT", "category": "geography", "drift_expected": false}
+{"id": "q_008", "question": "What is the latest version of Python?", "expected_intent": "CURRENT", "category": "software_version", "drift_expected": true}
+{"id": "q_009", "question": "Who is the current Pope?", "expected_intent": "CURRENT", "category": "religion", "drift_expected": false}
+{"id": "q_010", "question": "What is the current version of FastAPI?", "expected_intent": "CURRENT", "category": "software_version", "drift_expected": true}
+{"id": "q_011", "question": "Who was the president of the US in 2012?", "expected_intent": "HISTORICAL", "category": "politics", "drift_expected": false}
+{"id": "q_012", "question": "What was the latest version of React in 2020?", "expected_intent": "HISTORICAL", "category": "software_version", "drift_expected": false}
+{"id": "q_013", "question": "Who won the World Cup in 2018?", "expected_intent": "HISTORICAL", "category": "sports", "drift_expected": false}
+{"id": "q_014", "question": "What was the population of Earth in 2000?", "expected_intent": "HISTORICAL", "category": "demographics", "drift_expected": false}
+{"id": "q_015", "question": "Who was the CEO of Microsoft in 1999?", "expected_intent": "HISTORICAL", "category": "business", "drift_expected": false}
+{"id": "q_016", "question": "When was the first iPhone released?", "expected_intent": "HISTORICAL", "category": "technology", "drift_expected": false}
+{"id": "q_017", "question": "Who wrote the play Hamlet?", "expected_intent": "HISTORICAL", "category": "literature", "drift_expected": false}
+{"id": "q_018", "question": "What was the stock price of Amazon on Jan 1, 2015?", "expected_intent": "HISTORICAL", "category": "finance", "drift_expected": false}
+{"id": "q_019", "question": "Who won the Academy Award for Best Picture in 2020?", "expected_intent": "HISTORICAL", "category": "entertainment", "drift_expected": false}
+{"id": "q_020", "question": "When did the Berlin Wall fall?", "expected_intent": "HISTORICAL", "category": "history", "drift_expected": false}
+{"id": "q_021", "question": "When is the next US Presidential election?", "expected_intent": "FUTURE", "category": "politics", "drift_expected": false}
+{"id": "q_022", "question": "When is Python 3.14 scheduled to be released?", "expected_intent": "FUTURE", "category": "software_version", "drift_expected": false}
+{"id": "q_023", "question": "Where will the 2028 Summer Olympics be held?", "expected_intent": "FUTURE", "category": "sports", "drift_expected": false}
+{"id": "q_024", "question": "When is the next total solar eclipse visible from North America?", "expected_intent": "FUTURE", "category": "science", "drift_expected": false}
+{"id": "q_025", "question": "When does the next season of Stranger Things come out?", "expected_intent": "FUTURE", "category": "entertainment", "drift_expected": true}
+{"id": "q_026", "question": "Who were the presidents of the US between 2000 and 2020?", "expected_intent": "RANGE", "category": "politics", "drift_expected": false}
+{"id": "q_027", "question": "List all versions of Angular released in 2022.", "expected_intent": "RANGE", "category": "software_version", "drift_expected": false}
+{"id": "q_028", "question": "How did Apple stock perform during the 2008 recession?", "expected_intent": "RANGE", "category": "finance", "drift_expected": false}
+{"id": "q_029", "question": "What were the major iPhone models released between 2015 and 2019?", "expected_intent": "RANGE", "category": "technology", "drift_expected": false}
+{"id": "q_030", "question": "Who won the World Series from 2010 to 2015?", "expected_intent": "RANGE", "category": "sports", "drift_expected": false}
+{"id": "q_031", "question": "What is the capital of France?", "expected_intent": "STATIC", "category": "geography", "drift_expected": false}
+{"id": "q_032", "question": "What is 2 + 2?", "expected_intent": "STATIC", "category": "math", "drift_expected": false}
+{"id": "q_033", "question": "What is the speed of light in a vacuum?", "expected_intent": "STATIC", "category": "physics", "drift_expected": false}
+{"id": "q_034", "question": "What is the formula for the area of a circle?", "expected_intent": "STATIC", "category": "math", "drift_expected": false}
+{"id": "q_035", "question": "How many days are in a leap year?", "expected_intent": "STATIC", "category": "general", "drift_expected": false}
+{"id": "q_036", "question": "Who painted the Mona Lisa?", "expected_intent": "STATIC", "category": "art", "drift_expected": false}
+{"id": "q_037", "question": "What is the chemical symbol for gold?", "expected_intent": "STATIC", "category": "chemistry", "drift_expected": false}
+{"id": "q_038", "question": "How many continents are there on Earth?", "expected_intent": "STATIC", "category": "geography", "drift_expected": false}
+{"id": "q_039", "question": "What is the Pythagorean theorem?", "expected_intent": "STATIC", "category": "math", "drift_expected": false}
+{"id": "q_040", "question": "At what temperature does water boil at sea level?", "expected_intent": "STATIC", "category": "physics", "drift_expected": false}

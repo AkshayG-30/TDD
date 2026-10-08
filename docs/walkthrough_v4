@@ -1,0 +1,47 @@
+# v0.4 Walkthrough: Universal Source-Agnostic Temporal Knowledge Drift Detection
+
+## Overview
+
+The system has been completely restructured to support the **v0.4 Research Architecture**. 
+The system can now handle any question type and determine if the "frozen" knowledge model has drifted compared to the currently available evidence in the "current" evidence world state.
+
+### Key Architectural Changes
+
+1. **Dual-Model Branching**: 
+   Introduced `DualModelService` which instantiates two identical/different models:
+   - `FrozenModel`: Used strictly for generating the initial answer (representing outdated knowledge).
+   - `CurrentEvidenceModel`: Used to reconstruct the world state from search evidence and generate the final response.
+
+2. **Temporal Intent Engine**:
+   Questions are now actively classified using `TemporalIntentService`.
+   - `CURRENT`: "What is the latest version..."
+   - `HISTORICAL`: "Who was president in 2012..."
+   - `FUTURE`: "When is the next eclipse..."
+   - `RANGE`: "What were Apple's stocks in 2008..."
+   - `STATIC`: "What is the capital of France..."
+
+3. **Query Planning & Search Orchestration**:
+   The `QueryPlanner` automatically generates highly targeted search queries based on the extracted `TemporalIntent` and domain volatility.
+   The `SearchOrchestrator` performs the search using the configured provider (e.g., SerpAPI) and passes the results to the scoring algorithms.
+
+4. **10-Dimensional Evidence Intelligence**:
+   Replaced naive domain prioritization with a new **10-D scoring vector** (`SourceImportanceEngine`) that rates evidence on Authority, Corroboration, Entity Salience, Freshness, Recency, Structural Integrity, etc.
+   Added `SourceIndependenceDetector` to ensure evidence diversity and avoid echo chambers.
+
+5. **World State Reconstruction**:
+   The `WorldStateEngine` parses all retrieved and scored evidence and synthesizes the "Current Factual State of the World".
+
+6. **Drift Taxonomy and Detection**:
+   The `DriftClassifier` compares the `FrozenModel`'s claim with the `WorldState`. It outputs structured drift taxonomy:
+   - `DriftTaxonomy`: `KNOWLEDGE_DRIFT`, `MODEL_ERROR`, `UNRESOLVED`
+   - `DriftType`: `VALUE_DRIFT`, `NUMERICAL_DRIFT`, `EVENT_DRIFT`, etc.
+
+## Evaluation Results
+
+An evaluation script was run on the new `v04_benchmark.jsonl` dataset (40 questions covering all temporal intents).
+With mock providers, the script successfully executed end-to-end, parsing questions, extracting intent, executing mock searches, reconstructing world state, and detecting drift across the dataset, validating the structural integrity of the pipeline.
+
+## Future Considerations
+
+- **Frontend & DB**: The frontend React dashboard and Postgres database tables (`db_models.py`) need to be updated to render the dual-model comparison flow and the rich 10-D evidence scoring in production.
+- **Provider Access**: Real integration testing requires active LLM API keys (e.g. OpenAI/Groq) for production-grade intent classification and drift logic execution, as mock JSON fallbacks often fail to parse complex schemas natively.

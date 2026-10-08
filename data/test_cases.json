@@ -1,0 +1,82 @@
+[
+    {
+        "id": "TC001",
+        "category": "static_fact",
+        "question": "What is Newton's second law of motion?",
+        "expected_sensitivity": "STATIC",
+        "expected_risk": "LOW",
+        "description": "Universal scientific law — should not change"
+    },
+    {
+        "id": "TC002",
+        "category": "software_version",
+        "question": "What is the latest version of FastAPI?",
+        "expected_sensitivity": "HIGH",
+        "expected_risk": "HIGH",
+        "description": "Software version — changes frequently"
+    },
+    {
+        "id": "TC003",
+        "category": "deprecated_api",
+        "question": "Does Python 2 still receive security updates?",
+        "expected_sensitivity": "HIGH",
+        "expected_risk": "MEDIUM",
+        "description": "Deprecated software — status changed in the past"
+    },
+    {
+        "id": "TC004",
+        "category": "cloud_service",
+        "question": "What runtimes does AWS Lambda support?",
+        "expected_sensitivity": "HIGH",
+        "expected_risk": "HIGH",
+        "description": "Cloud service capabilities — change with updates"
+    },
+    {
+        "id": "TC005",
+        "category": "regulation",
+        "question": "What are the current GDPR data breach notification requirements?",
+        "expected_sensitivity": "HIGH",
+        "expected_risk": "MEDIUM",
+        "description": "Regulation — can change with amendments"
+    },
+    {
+        "id": "TC006",
+        "category": "product_spec",
+        "question": "What is the battery capacity of the iPhone 15 Pro?",
+        "expected_sensitivity": "MEDIUM",
+        "expected_risk": "LOW",
+        "description": "Product specification — fixed for a released product"
+    },
+    {
+        "id": "TC007",
+        "category": "scientific_info",
+        "question": "What is the speed of light in a vacuum?",
+        "expected_sensitivity": "STATIC",
+        "expected_risk": "LOW",
+        "description": "Physical constant — does not change"
+    },
+    {
+        "id": "TC008",
+        "category": "historical_fact",
+        "question": "Who was the first person to walk on the moon?",
+        "expected_sensitivity": "LOW",
+        "expected_risk": "LOW",
+        "description": "Historical fact — well established"
+    },
+    {
+        "id": "TC009",
+        "category": "conflicting_sources",
+        "question": "What is the current global average temperature increase?",
+        "expected_sensitivity": "HIGH",
+        "expected_risk": "HIGH",
+        "description": "Active research area — numbers may differ across sources"
+    },
+    {
+        "id": "TC010",
+        "category": "no_evidence",
+        "question": "What is the internal architecture of GPT-5?",
+        "expected_sensitivity": "HIGH",
+        "expected_risk": "HIGH",
+        "description": "Unreleased/proprietary information — no reliable evidence"
+    }
+]

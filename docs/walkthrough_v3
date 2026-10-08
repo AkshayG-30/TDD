@@ -1,0 +1,120 @@
+# TDD v0.3 — Walkthrough
+
+## Summary
+Successfully upgraded the Temporal Knowledge Drift Detection project to **v0.3: Temporal Intelligence & Research Evaluation**. 
+The system now features formal decay forecasting, semantic drift analysis, dynamic claim regeneration, multi-signal freshness scoring, a research-grade dashboard, and an integrated automated benchmarking framework.
+
+---
+
+## Architecture: v0.2 → v0.3
+
+```mermaid
+flowchart TD
+    A[User Query & Reference Date] --> B[LLM Answer]
+    B --> C[Claim Extraction & Confidence]
+    C --> D[Temporal Sensitivity]
+    D --> E[Evidence Retrieval]
+    E --> F[Temporal Event Extraction]
+    F --> G[Drift & Conflict Detection]
+    G --> H[Predictive Risk Forecasting]
+    H --> I[Formal Freshness Model]
+    I --> J{Drift Detected?}
+    J -->|Yes| K[Regeneration Pass]
+    J -->|No| L[Final Response]
+    K --> L
+    L --> M[PostgreSQL via Alembic]
+    M --> N[Research API Response]
+    
+    style F fill:#fbbf24,color:#000
+    style G fill:#f97316,color:#fff
+    style H fill:#ef4444,color:#fff
+    style I fill:#a855f7,color:#fff
+    style K fill:#3b82f6,color:#fff
+```
+
+---
+
+## New Files Created
+
+| File | Purpose |
+|------|---------|
+| [`temporal_event_extractor.py`](file:///d:/final%20year%20project%20docs/TDD/backend/app/services/temporal_event_extractor.py) | Parses timeline histories and precise semantic dates |
+| [`drift_detector.py`](file:///d:/final%20year%20project%20docs/TDD/backend/app/services/drift_detector.py) | Heuristics for computing drift severity and `WhatChanged` |
+| [`predictive_risk.py`](file:///d:/final%20year%20project%20docs/TDD/backend/app/services/predictive_risk.py) | Calculates verification interval forecasting |
+| [`evaluation_service.py`](file:///d:/final%20year%20project%20docs/TDD/backend/app/services/evaluation_service.py) | Computes FFR, TDR, and Accuracy research metrics |
+| [`run_evaluation.py`](file:///d:/final%20year%20project%20docs/TDD/backend/run_evaluation.py) | Benchmarking script for integration testing |
+| [`claims.jsonl`](file:///d:/final%20year%20project%20docs/TDD/evaluation/claims.jsonl) | 20-claim dataset with various temporal change scenarios |
+| [`alembic/`](file:///d:/final%20year%20project%20docs/TDD/backend/alembic/) | PostgreSQL schema migration management |
+
+## Modified Files
+
+| File | Changes |
+|------|---------|
+| [`schemas.py`](file:///d:/final%20year%20project%20docs/TDD/backend/app/models/schemas.py) | Added `DriftAnalysis`, `WhatChanged`, `PredictiveRisk`, `EvaluationMetrics` |
+| [`freshness_scorer.py`](file:///d:/final%20year%20project%20docs/TDD/backend/app/services/freshness_scorer.py) | Refactored into a formally weighted multi-signal engine |
+| [`response_generator.py`](file:///d:/final%20year%20project%20docs/TDD/backend/app/services/response_generator.py) | Implemented the **Regeneration Pass** for contradicted claims |
+| [`pipeline.py`](file:///d:/final%20year%20project%20docs/TDD/backend/app/services/pipeline.py) | Full integration of all v0.3 logic with latency tracking |
+| [`db_models.py`](file:///d:/final%20year%20project%20docs/TDD/backend/app/models/db_models.py) | Added research observability metrics (`model_confidence`, `drift_detected`) |
+| [`db_service.py`](file:///d:/final%20year%20project%20docs/TDD/backend/app/services/db_service.py) | Persists v0.3 metadata |
+| [`App.jsx`](file:///d:/final%20year%20project%20docs/TDD/frontend/src/App.jsx) | Added "What Changed" UI, "Predictive Risk" UI, and Research Dashboard |
+| [`App.css`](file:///d:/final%20year%20project%20docs/TDD/frontend/src/App.css) | V0.3 component styles |
+
+---
+
+## Key Research Contributions Implemented
+
+### 1. Semantic Drift Detection & "What Changed"
+Instead of simply failing verification, the system isolates *what* changed by comparing the historical state to the current state, outputting explicit text detailing the change for users.
+
+### 2. Predictive Risk Forecasting
+Generates recommended verification intervals based on domain volatility and current claim status. Enables an automated proactive re-indexing schedule.
+
+### 3. Formal Freshness Scoring Engine
+The heuristic MVP code was decoupled into a formal architecture where raw signals (conflict score, volatility, time gap) are passed through tunable weights, laying the groundwork for future ML calibration.
+
+### 4. Evaluation Framework
+Built `run_evaluation.py` to process `claims.jsonl` and calculate true temporal detection accuracy (TDR) and False Freshness Rate (FFR), outputting `metrics.json` and `results.csv` research artifacts.
+
+### 5. Alembic Database Migrations
+Enabled safe and structured database evolution for PostgreSQL, replacing SQLAlchemy's raw `create_all()`.
+
+---
+
+## Test Results
+
+The evaluation script ran successfully against the 20-claim dataset with `llama-3.1-8b-instant`. The benchmarking loop correctly invoked the end-to-end pipeline and calculated metrics based on the output.
+
+```
+Total Claims: 20
+Time-Sensitive Claims: 11
+Drift Detected: 0
+Status Accuracy: 45.0%
+False Freshness Rate (FFR): 55.0%
+```
+
+Artifacts were saved to:
+- `evaluation/results/metrics.json`
+- `evaluation/results/results.csv`
+
+---
+
+## How to Run
+
+```bash
+# Backend
+cd backend
+venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+
+# Frontend
+cd frontend
+npm run dev
+
+# Run v0.3 Automated Evaluation
+cd backend
+venv\Scripts\python.exe run_evaluation.py
+```
+
+## Next Steps
+- Calibrate the freshness weights using real ML feedback.
+- Train custom semantic drift detection models.
+- Create a visualization dashboard specifically for comparing model drifts over time.

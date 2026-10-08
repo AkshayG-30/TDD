@@ -1,0 +1,151 @@
+# TDD v0.2 — Walkthrough
+
+## Summary
+Successfully upgraded the Temporal Knowledge Drift Detection MVP to v0.2: Real-Time Temporal Knowledge Verification. All 44 tests pass (23 original + 21 new).
+
+---
+
+## Architecture: v0.1 → v0.2
+
+```mermaid
+flowchart TD
+    A[User Query] --> B[LLM Answer<br/>Groq / Mock]
+    B --> C[Claim Extraction]
+    C --> D[Temporal Sensitivity<br/>Classification]
+    D --> E{Temporal Risk<br/>Estimation}
+    E -->|LOW risk| F[Skip Verification<br/>Mark CURRENTLY_TRUE]
+    E -->|MEDIUM/HIGH risk| G[Evidence Retrieval<br/>SerpAPI / Mock]
+    G --> H[Source Credibility<br/>Analysis]
+    H --> I[Temporal Conflict<br/>Detection]
+    I --> J[Claim Verification]
+    J --> K[Qdrant Vector Store]
+    J --> L[Neo4j Graph Store]
+    K --> M[Freshness Scoring<br/>w/ new signals]
+    L --> M
+    F --> M
+    M --> N[Final Response<br/>Generation]
+    N --> O[PostgreSQL<br/>Metadata Persistence]
+    O --> P[API Response]
+
+    style E fill:#fbbf24,color:#000
+    style F fill:#94a3b8,color:#fff
+    style H fill:#60a5fa,color:#fff
+    style I fill:#a855f7,color:#fff
+    style K fill:#f97316,color:#fff
+    style L fill:#22c55e,color:#fff
+    style O fill:#3b82f6,color:#fff
+```
+
+---
+
+## New Files Created
+
+| File | Purpose |
+|------|---------|
+| [`source_credibility.py`](file:///d:/final%20year%20project%20docs/TDD/backend/app/services/source_credibility.py) | Configurable domain-priority source classification |
+| [`domain_volatility.py`](file:///d:/final%20year%20project%20docs/TDD/backend/app/services/domain_volatility.py) | Knowledge change rate estimation per domain |
+| [`temporal_conflict.py`](file:///d:/final%20year%20project%20docs/TDD/backend/app/services/temporal_conflict.py) | Superseded/contradicted/valid/conflicting detection |
+| [`embedding_service.py`](file:///d:/final%20year%20project%20docs/TDD/backend/app/services/embedding_service.py) | Local sentence-transformers embedding provider |
+| [`vector_store.py`](file:///d:/final%20year%20project%20docs/TDD/backend/app/services/vector_store.py) | Qdrant-based semantic evidence storage |
+| [`graph_service.py`](file:///d:/final%20year%20project%20docs/TDD/backend/app/services/graph_service.py) | Neo4j + Graphiti temporal knowledge graph |
+| [`database.py`](file:///d:/final%20year%20project%20docs/TDD/backend/app/core/database.py) | PostgreSQL async connection management |
+| [`db_models.py`](file:///d:/final%20year%20project%20docs/TDD/backend/app/models/db_models.py) | SQLAlchemy models for pipeline metadata |
+| [`db_service.py`](file:///d:/final%20year%20project%20docs/TDD/backend/app/services/db_service.py) | Metadata persistence service |
+| [`docker-compose.yml`](file:///d:/final%20year%20project%20docs/TDD/docker-compose.yml) | Qdrant Docker service |
+| [`test_v02_services.py`](file:///d:/final%20year%20project%20docs/TDD/backend/tests/test_v02_services.py) | 21 new tests for v0.2 services |
+
+## Modified Files
+
+| File | Changes |
+|------|---------|
+| [`config.py`](file:///d:/final%20year%20project%20docs/TDD/backend/app/core/config.py) | Added Groq, Qdrant, Neo4j, PostgreSQL, embedding settings |
+| [`schemas.py`](file:///d:/final%20year%20project%20docs/TDD/backend/app/models/schemas.py) | Added `TemporalStatus`, `SourceType`, `DomainVolatility` enums; enriched Claim, Evidence, Pipeline models |
+| [`llm_service.py`](file:///d:/final%20year%20project%20docs/TDD/backend/app/services/llm_service.py) | Added `GroqLLMProvider` with AsyncGroq client |
+| [`evidence_retriever.py`](file:///d:/final%20year%20project%20docs/TDD/backend/app/services/evidence_retriever.py) | Upgraded SerpAPI to extract credibility, dates, domain |
+| [`freshness_scorer.py`](file:///d:/final%20year%20project%20docs/TDD/backend/app/services/freshness_scorer.py) | Added credibility, volatility, temporal status signals |
+| [`pipeline.py`](file:///d:/final%20year%20project%20docs/TDD/backend/app/services/pipeline.py) | v0.2 flow with selective verification, graph/vector/DB integration |
+| [`routes.py`](file:///d:/final%20year%20project%20docs/TDD/backend/app/api/routes.py) | Extended health check with service status |
+| [`App.jsx`](file:///d:/final%20year%20project%20docs/TDD/frontend/src/App.jsx) | Temporal status badges, credibility indicators, timeline, signal breakdown |
+| [`App.css`](file:///d:/final%20year%20project%20docs/TDD/frontend/src/App.css) | Timeline, credibility, temporal status, signal styles |
+
+---
+
+## Key Research Contributions Implemented
+
+### 1. Selective Verification
+LOW-risk claims (e.g., "Newton's second law is F=ma") skip expensive web searches entirely. Only MEDIUM/HIGH risk claims trigger real-time evidence retrieval.
+
+### 2. Temporal Status Model
+Eight-state temporal classification:
+- `CURRENTLY_TRUE` — confirmed by current evidence
+- `HISTORICALLY_TRUE` — was true at some point
+- `OUTDATED` — information has changed
+- `SUPERSEDED` — replaced by newer information
+- `CURRENTLY_FALSE` — now false
+- `CONTRADICTED` — directly contradicted
+- `CONFLICTING` — conflicting evidence
+- `UNKNOWN` — insufficient data
+
+### 3. Source Credibility (Separate Signal)
+Credibility is scored independently from freshness. Configurable domain-priority rules classify sources as Official, Government, Academic, Documentation, News, Technical, Community, or Unknown.
+
+### 4. Transparent Signal Decomposition
+The freshness score exposes all contributing signals: verification status, confidence, sensitivity penalty, credibility adjustment, volatility penalty, and temporal adjustment.
+
+---
+
+## Test Results
+
+```
+44 passed, 1 warning in 10.64s
+
+Original tests: 23/23 ✓
+New v0.2 tests: 21/21 ✓
+```
+
+### Test Breakdown
+- **Source Credibility** (7 tests): official, documentation, community, unknown, gov, edu, www-stripping
+- **Domain Volatility** (4 tests): software, physics, general, weight conversion
+- **Temporal Conflict** (5 tests): version match, superseded, no evidence, supported, contradicted
+- **Freshness v0.2** (3 tests): credibility signals, temporal status penalty, skipped claim scoring
+- **Groq Provider** (2 tests): mock fallback, prompt-specific responses
+
+---
+
+## Graceful Degradation
+
+All external services (Qdrant, Neo4j, PostgreSQL) are optional. The pipeline works in these modes:
+
+| Mode | LLM | Evidence | Vector | Graph | DB | Status |
+|------|-----|----------|--------|-------|----|--------|
+| **Full** | Groq | SerpAPI | Qdrant | Neo4j | PostgreSQL | All features |
+| **Partial** | Groq | SerpAPI | — | — | — | Core verification only |
+| **Testing** | Mock | Mock | — | — | — | All 44 tests pass |
+
+---
+
+## How to Run
+
+```bash
+# 1. Start Qdrant (optional)
+docker compose up -d
+
+# 2. Ensure Neo4j Desktop is running (optional)
+# 3. Ensure PostgreSQL is running (optional)
+
+# 4. Backend
+cd backend
+venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+
+# 5. Frontend
+cd frontend
+npm run dev
+
+# 6. Open http://localhost:5173
+```
+
+## Next Steps
+- Populate evaluation dataset with claims.jsonl for research validation
+- Run end-to-end with Groq + SerpAPI to test real-time verification
+- Implement Graphiti episode ingestion tuning
+- Add Alembic migrations for PostgreSQL schema management

@@ -1,0 +1,32 @@
+[
+    {
+        "claim_id": "SAMPLE001",
+        "text": "FastAPI version 0.115.0 is the latest release",
+        "claim_type": "software_version",
+        "expected_sensitivity": "HIGH"
+    },
+    {
+        "claim_id": "SAMPLE002",
+        "text": "Python 3.12 was released in October 2023",
+        "claim_type": "release_date",
+        "expected_sensitivity": "MEDIUM"
+    },
+    {
+        "claim_id": "SAMPLE003",
+        "text": "The speed of light is approximately 299,792,458 meters per second",
+        "claim_type": "scientific_fact",
+        "expected_sensitivity": "STATIC"
+    },
+    {
+        "claim_id": "SAMPLE004",
+        "text": "Paris is the capital of France",
+        "claim_type": "geographic",
+        "expected_sensitivity": "LOW"
+    },
+    {
+        "claim_id": "SAMPLE005",
+        "text": "AWS Lambda supports Python 3.12 runtime",
+        "claim_type": "technical_spec",
+        "expected_sensitivity": "HIGH"
+    }
+]
