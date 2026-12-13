@@ -82,6 +82,7 @@ class DomainVolatility(str, Enum):
 # v0.4 enums
 
 class DriftTaxonomy(str, Enum):
+    NO_DRIFT = "NO_DRIFT"
     MODEL_ERROR = "MODEL_ERROR"
     KNOWLEDGE_DRIFT = "KNOWLEDGE_DRIFT"
     UNRESOLVED = "UNRESOLVED"
