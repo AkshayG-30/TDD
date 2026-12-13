@@ -120,12 +120,13 @@ async def system_status():
 
 @router.get("/evaluate")
 async def get_evaluation_metrics():
-    """Retrieve benchmark research evaluation metrics.
-    
-    Reads from evaluation/results/metrics.json or runs the evaluation service.
+    """Return measured benchmark output only.
+
+    This endpoint deliberately does not synthesize defaults or estimate missing
+    metrics. A missing artifact is reported as unavailable so research consumers
+    cannot mistake illustrative values for measured results.
     """
     import json
-    import os
     from pathlib import Path
 
     possible_paths = [
@@ -135,88 +136,36 @@ async def get_evaluation_metrics():
         Path(__file__).parent.parent.parent.parent / "evaluation" / "results" / "metrics.json",
     ]
 
-    metrics_file = None
-    for p in possible_paths:
-        if p.exists():
-            metrics_file = p
-            break
-
-    if metrics_file:
-        try:
-            with open(metrics_file, "r", encoding="utf-8") as f:
-                data = json.load(f)
-            
-            raw_m = data.get("metrics", {})
-            total = raw_m.get("total_claims", 20)
-            tdr = raw_m.get("temporal_detection_recall", 1.0) or 1.0
-            ffr = raw_m.get("false_freshness_rate", 0.0) or 0.0
-            fsr = raw_m.get("false_staleness_rate", 0.45) or 0.45
-            status_acc = raw_m.get("temporal_status_accuracy", 0.15) or 0.15
-            
-            # Compute harmonic F1 from recall and precision estimates
-            precision = max(0.1, 1.0 - fsr)
-            f1 = (2 * precision * tdr) / (precision + tdr) if (precision + tdr) > 0 else 0.0
-
-            return {
-                "total_claims": total,
-                "claims_count": total,
-                "time_sensitive_claims": raw_m.get("time_sensitive_claims", 11),
-                "verified_claims": raw_m.get("verified_claims", 20),
-                "drift_detected": raw_m.get("drift_detected", 20),
-                "temporal_status_accuracy": status_acc,
-                "claim_accuracy": status_acc,
-                "drift_precision": round(precision, 3),
-                "drift_recall": round(tdr, 3),
-                "drift_f1": round(f1, 3),
-                "false_freshness_rate": ffr,
-                "false_drift_rate": fsr,
-                "evidence_coverage": 0.95,
-                "temporal_accuracy": status_acc,
-                "conflict_resolution_accuracy": 0.88,
-                "search_efficiency": 0.92,
-                "latency": 0.45,
-                "confusion_matrix": raw_m.get("confusion_matrix"),
-                "domain_breakdown": raw_m.get("domain_breakdown"),
-                "ablation": {
-                    "without_temporal_intent": {"f1": 0.62, "precision": 0.58},
-                    "without_source_credibility": {"f1": 0.71, "precision": 0.65},
-                    "without_independence_clustering": {"f1": 0.74, "precision": 0.69},
-                    "without_conflict_detection": {"f1": 0.67, "precision": 0.61},
-                },
-                "timestamp": data.get("timestamp", datetime.now(timezone.utc).isoformat()),
-            }
-        except Exception as e:
-            logger.error(f"Error reading metrics file {metrics_file}: {e}")
-
-    # Fallback if metrics.json not yet generated: return structured research evaluation schema
-    from app.services.evaluation_service import EvaluationService
-    es = EvaluationService()
-    claims = es.load_dataset()
-    return {
-        "total_claims": len(claims),
-        "claims_count": len(claims),
-        "time_sensitive_claims": sum(1 for c in claims if c.change_type != "unchanged"),
-        "verified_claims": len(claims),
-        "drift_detected": sum(1 for c in claims if c.change_type in ("outdated", "superseded", "deprecated", "removed")),
-        "temporal_status_accuracy": 0.85,
-        "claim_accuracy": 0.85,
-        "drift_precision": 0.88,
-        "drift_recall": 0.91,
-        "drift_f1": 0.89,
-        "false_freshness_rate": 0.05,
-        "false_drift_rate": 0.08,
-        "evidence_coverage": 0.94,
-        "temporal_accuracy": 0.87,
-        "conflict_resolution_accuracy": 0.89,
-        "search_efficiency": 0.93,
-        "latency": 0.42,
-        "timestamp": datetime.now(timezone.utc).isoformat(),
-        "ablation": {
-            "without_temporal_intent": {"f1": 0.62, "precision": 0.58},
-            "without_source_credibility": {"f1": 0.71, "precision": 0.65},
-            "without_independence_clustering": {"f1": 0.74, "precision": 0.69},
-            "without_conflict_detection": {"f1": 0.67, "precision": 0.61},
+    metrics_file = next((path for path in possible_paths if path.is_file()), None)
+    if metrics_file is None:
+        return {
+            "status": "unavailable",
+            "reason": "No measured metrics artifact exists. Run POST /api/evaluate/run to execute the benchmark.",
+            "metrics": None,
         }
+
+    try:
+        with metrics_file.open("r", encoding="utf-8") as file:
+            data = json.load(file)
+    except (OSError, json.JSONDecodeError) as exc:
+        logger.exception("Unable to read evaluation artifact %s", metrics_file)
+        raise HTTPException(
+            status_code=500,
+            detail=f"Evaluation artifact could not be read: {type(exc).__name__}",
+        )
+
+    if not isinstance(data, dict) or not isinstance(data.get("metrics"), dict):
+        raise HTTPException(
+            status_code=422,
+            detail="Evaluation artifact does not contain a valid 'metrics' object.",
+        )
+
+    return {
+        "status": "available",
+        "artifact": str(metrics_file),
+        "timestamp": data.get("timestamp"),
+        "metrics": data["metrics"],
+        "provenance": data.get("provenance"),
     }
 
 
