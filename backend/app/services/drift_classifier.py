@@ -34,7 +34,7 @@ class DriftClassifier:
         # Rule 1: If current evidence verification explicitly supported the claim -> NO DRIFT
         if claim.verification and claim.verification.status == VerificationStatus.SUPPORTED:
             return {
-                "drift_taxonomy": DriftTaxonomy.KNOWLEDGE_DRIFT if temporal_intent == TemporalIntent.CURRENT else DriftTaxonomy.MODEL_ERROR,
+                "drift_taxonomy": DriftTaxonomy.NO_DRIFT,
                 "drift_type": DriftType.NO_DRIFT,
                 "reasoning": "Current evidence confirms the frozen model claim; no knowledge drift detected."
             }
@@ -67,7 +67,7 @@ class DriftClassifier:
         # Exact or substring match
         if ws_val in claim_val or claim_val in ws_val:
             return {
-                "drift_taxonomy": DriftTaxonomy.KNOWLEDGE_DRIFT if temporal_intent == TemporalIntent.CURRENT else DriftTaxonomy.MODEL_ERROR,
+                "drift_taxonomy": DriftTaxonomy.NO_DRIFT,
                 "drift_type": DriftType.NO_DRIFT,
                 "reasoning": "Frozen model claim matches current world state."
             }
@@ -77,7 +77,7 @@ class DriftClassifier:
         ws_numbers = set(re.findall(r'\b\d+(?:[.,]\d+)*\b', ws_val))
         if claim_numbers and ws_numbers and (claim_numbers & ws_numbers):
             return {
-                "drift_taxonomy": DriftTaxonomy.KNOWLEDGE_DRIFT if temporal_intent == TemporalIntent.CURRENT else DriftTaxonomy.MODEL_ERROR,
+                "drift_taxonomy": DriftTaxonomy.NO_DRIFT,
                 "drift_type": DriftType.NO_DRIFT,
                 "reasoning": f"Key numerical values match between frozen claim and current state ({claim_numbers & ws_numbers})."
             }
